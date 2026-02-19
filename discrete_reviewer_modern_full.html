@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT2212 Discrete Math Reviewer</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;0,900;1,300&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --card: #111827;
+    --border: #334155;
+    --ink: #f8fafc;
+    --muted: #94a3b8;
+
+    --red: #ef4444;
+    --blue: #3b82f6;
+    --green: #22c55e;
+    --gold: #f59e0b;
+    --purple: #a855f7;
+    --orange: #f97316;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: var(--ink);
+  font-family: 'DM Mono', monospace;
+  font-weight: 300;
+  min-height: 100vh;
+}
+  .container { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+  header { padding: 3rem 0 2rem; border-bottom: 3px solid var(--ink); margin-bottom: 2.5rem; }
+  .course-tag { display: inline-block; background: var(--ink); color: var(--bg); padding: 0.25rem 0.9rem; font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 1rem; }
+  h1 { font-family: 'Fraunces', serif; font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 900; color: var(--ink); line-height: 1; margin-bottom: 0.4rem; }
+  h1 em { font-style: italic; color: var(--red); }
+  .subtitle { color: var(--muted); font-size: 0.78rem; letter-spacing: 0.05em; margin-top: 0.5rem; }
+  .prog-wrap { height: 3px; background: var(--border); margin-bottom: 2rem; }
+  .prog-fill { height: 100%; background: var(--ink); transition: width 0.5s ease; width: 0%; }
+  .tabs { display: flex; gap: 0; margin-bottom: 2.5rem; border-bottom: 2px solid var(--ink); overflow-x: auto; }
+  .tab { padding: 0.6rem 1rem; border: none; background: transparent; color: var(--muted); cursor: pointer; font-family: 'DM Mono', monospace; font-size: 0.73rem; letter-spacing: 0.05em; border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap; transition: all 0.2s; }
+  .tab:hover { color: var(--ink); }
+  .tab.active { color: var(--ink); border-bottom-color: var(--red); font-weight: 500; }
+  .section { display: none; animation: fadeIn 0.3s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .sec-title { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-bottom: 1.25rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border); display: flex; align-items: baseline; gap: 0.75rem; }
+  .label { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; padding: 0.15rem 0.5rem; border: 1px solid; border-radius: 2px; }
+  .label-red { border-color: var(--red); color: var(--red); }
+  .label-blue { border-color: var(--blue); color: var(--blue); }
+  .label-green { border-color: var(--green); color: var(--green); }
+  .label-purple { border-color: var(--purple); color: var(--purple); }
+  .label-gold { border-color: var(--gold); color: var(--gold); }
+  .callout { background: var(--surface); border-left: 3px solid var(--red); padding: 0.85rem 1.1rem; margin-bottom: 1.25rem; font-size: 0.82rem; line-height: 1.7; }
+  .callout strong { color: var(--ink); font-weight: 500; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+  .card { background: var(--card); border: 1px solid var(--border); padding: 1.1rem; transition: box-shadow 0.2s; }
+  .card:hover { box-shadow: 3px 3px 0 var(--border); }
+  .card-cat { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+  .card-head { font-family: 'Fraunces', serif; font-size: 1.05rem; font-weight: 700; color: var(--ink); margin-bottom: 0.5rem; }
+  .card-body { font-size: 0.8rem; color: var(--muted); line-height: 1.65; }
+  .tt-wrap { overflow-x: auto; margin-bottom: 1.5rem; }
+  .truth-table { border-collapse: collapse; font-size: 0.82rem; font-family: 'DM Mono', monospace; min-width: 100%; }
+  .truth-table th { background: var(--ink); color: var(--bg); padding: 0.55rem 1rem; text-align: center; font-weight: 400; letter-spacing: 0.1em; font-size: 0.75rem; }
+  .truth-table td { padding: 0.5rem 1rem; text-align: center; border: 1px solid var(--border); }
+  .truth-table tr:nth-child(even) td { background: var(--surface); }
+  .t-val { color: var(--green); font-weight: 500; }
+  .f-val { color: var(--red); font-weight: 500; }
+  .conn-block { background: var(--card); border: 1px solid var(--border); border-top: 2px solid; padding: 1.25rem 1.4rem; margin-bottom: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  @media (max-width: 600px) { .conn-block { grid-template-columns: 1fr; } }
+  .conn-block.neg { border-top-color: var(--red); }
+  .conn-block.conj { border-top-color: var(--blue); }
+  .conn-block.disj { border-top-color: var(--green); }
+  .conn-block.impl { border-top-color: var(--gold); }
+  .conn-block.bicond { border-top-color: var(--purple); }
+  .conn-block.xor { border-top-color: var(--orange); }
+  .conn-left h3 { font-family: 'Fraunces', serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.3rem; display: flex; align-items: center; gap: 0.5rem; }
+  .conn-sym { display: inline-block; width: 28px; height: 28px; background: var(--ink); color: var(--bg); text-align: center; line-height: 28px; font-size: 0.9rem; border-radius: 2px; flex-shrink: 0; }
+  .conn-key { font-size: 0.72rem; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.6rem; text-transform: uppercase; }
+  .conn-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.65; margin-bottom: 0.6rem; }
+  .conn-rule { background: var(--surface); padding: 0.5rem 0.75rem; font-size: 0.78rem; border-left: 2px solid var(--border); line-height: 1.5; }
+  .mini-tt { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  .mini-tt th { background: var(--surface); padding: 0.35rem 0.6rem; text-align: center; border: 1px solid var(--border); font-size: 0.7rem; }
+  .mini-tt td { padding: 0.3rem 0.6rem; text-align: center; border: 1px solid var(--border); }
+  .impl-variants { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem; }
+  .impl-card { background: var(--card); border: 1px solid var(--border); padding: 0.9rem 1rem; }
+  .impl-card h4 { font-family: 'Fraunces', serif; font-size: 0.95rem; font-weight: 700; color: var(--ink); margin-bottom: 0.3rem; }
+  .impl-card .formula { font-family: 'DM Mono', monospace; font-size: 0.82rem; color: var(--gold); margin-bottom: 0.4rem; font-weight: 500; }
+  .impl-card p { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+  .prec-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 1.5rem; }
+  .prec-table th { background: var(--ink); color: var(--bg); padding: 0.55rem 1rem; text-align: left; font-weight: 400; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .prec-table td { padding: 0.6rem 1rem; border-bottom: 1px solid var(--border); }
+  .prec-table tr:nth-child(even) td { background: var(--surface); }
+  .prec-table .lvl { font-size: 1.1rem; font-weight: 700; color: var(--red); font-family: 'Fraunces', serif; }
+  .tauto-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+  @media (max-width: 600px) { .tauto-grid { grid-template-columns: 1fr; } }
+  .tauto-card { background: var(--card); border: 1px solid var(--border); border-top: 3px solid; padding: 1rem; }
+  .tauto-card.tautology { border-top-color: var(--green); }
+  .tauto-card.contradiction { border-top-color: var(--red); }
+  .tauto-card.contingency { border-top-color: var(--gold); }
+  .tauto-card h3 { font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .tauto-card p { font-size: 0.78rem; color: var(--muted); line-height: 1.6; margin-bottom: 0.5rem; }
+  .tauto-card .ex { font-family: 'DM Mono', monospace; font-size: 0.78rem; background: var(--surface); padding: 0.35rem 0.6rem; }
+  .laws-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+  @media (max-width: 600px) { .laws-grid { grid-template-columns: 1fr; } }
+  .law-card { background: var(--card); border: 1px solid var(--border); padding: 1rem; position: relative; }
+  .law-num { font-family: 'Fraunces', serif; font-size: 2.5rem; font-weight: 900; color: var(--border); position: absolute; top: 0.5rem; right: 0.75rem; line-height: 1; }
+  .law-card h3 { font-family: 'Fraunces', serif; font-size: 0.95rem; font-weight: 700; color: var(--ink); margin-bottom: 0.4rem; }
+  .law-card p { font-size: 0.78rem; color: var(--muted); line-height: 1.6; }
+  .law-formula { font-family: 'DM Mono', monospace; font-size: 0.88rem; color: var(--red); margin-bottom: 0.4rem; }
+  .set-ops-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+  .set-op-card { background: var(--card); border: 1px solid var(--border); padding: 1.1rem; }
+  .set-op-card h3 { font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.5rem; }
+  .op-sym { font-size: 1.1rem; color: var(--red); font-weight: 700; }
+  .set-op-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.6; margin-bottom: 0.6rem; }
+  .eg { background: var(--surface); padding: 0.5rem 0.75rem; font-size: 0.78rem; border-left: 2px solid var(--border); line-height: 1.5; }
+  .eg strong { color: var(--ink); }
+  .venn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+  .venn-card { background: var(--card); border: 1px solid var(--border); padding: 0.9rem; text-align: center; }
+  .venn-card h4 { font-family: 'Fraunces', serif; font-size: 0.9rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .venn-card p { font-size: 0.72rem; color: var(--muted); margin-top: 0.5rem; }
+  .cheat-sec { background: var(--card); border: 1px solid var(--border); padding: 1.1rem 1.4rem; margin-bottom: 1rem; }
+  .cheat-sec h3 { font-family: 'Fraunces', serif; font-size: 0.95rem; font-weight: 700; color: var(--red); margin-bottom: 0.7rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); }
+  .cheat-sec ul { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+  .cheat-sec ul li { font-size: 0.8rem; color: var(--ink); padding-left: 1.2rem; position: relative; line-height: 1.5; }
+  .cheat-sec ul li::before { content: '◆'; position: absolute; left: 0; color: var(--red); font-size: 0.4rem; top: 0.35rem; }
+  .cheat-sec ul li span { color: var(--muted); }
+  .formula-highlight { display: inline-block; background: var(--ink); color: var(--bg); padding: 0.35rem 0.8rem; font-family: 'DM Mono', monospace; font-size: 0.88rem; margin: 0.25rem 0.25rem 0.25rem 0; }
+  .quiz-wrap { max-width: 700px; margin: 0 auto; }
+  .quiz-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; font-size: 0.78rem; color: var(--muted); }
+  .score-box { background: var(--ink); color: var(--bg); padding: 0.25rem 0.85rem; font-size: 0.78rem; }
+  .q-card { background: var(--card); border: 1px solid var(--border); padding: 1.75rem; margin-bottom: 1.25rem; }
+  .q-num { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
+  .q-text { font-family: 'Fraunces', serif; font-size: 1.05rem; font-weight: 700; color: var(--ink); line-height: 1.5; margin-bottom: 1.25rem; }
+  .opts { display: flex; flex-direction: column; gap: 0.55rem; }
+  .opt { padding: 0.7rem 1rem; border: 1px solid var(--border); background: var(--surface); color: var(--ink); cursor: pointer; font-size: 0.82rem; transition: all 0.2s; text-align: left; font-family: 'DM Mono', monospace; }
+  .opt:hover:not(:disabled) { border-color: var(--ink); background: var(--card); }
+  .opt.correct { background: #e8f5e9; border-color: var(--green); color: var(--green); }
+  .opt.wrong { background: #fdecea; border-color: var(--red); color: var(--red); }
+  .opt:disabled { cursor: default; }
+  .expl { margin-top: 1rem; padding: 0.75rem 1rem; background: var(--surface); border-left: 2px solid var(--gold); font-size: 0.8rem; color: var(--muted); line-height: 1.6; display: none; }
+  .expl.show { display: block; animation: fadeIn 0.3s ease; }
+  .btn { padding: 0.7rem 1.5rem; background: var(--ink); color: var(--bg); border: none; cursor: pointer; font-family: 'DM Mono', monospace; font-size: 0.85rem; transition: background 0.2s; margin-top: 0.5rem; letter-spacing: 0.05em; }
+  .btn:hover { background: var(--red); }
+  .result-box { text-align: center; padding: 3rem; background: var(--card); border: 1px solid var(--border); display: none; }
+  .result-box.show { display: block; animation: fadeIn 0.5s ease; }
+  .result-big { font-family: 'Fraunces', serif; font-size: 5rem; font-weight: 900; color: var(--ink); margin: 0.5rem 0; line-height: 1; }
+  .result-sub { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+  .result-msg { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.5rem; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="course-tag">IT2212 · Discrete Mathematics · Exam Reviewer</div>
+    <h1>Propositional<br><em>Logic & Sets</em></h1>
+    <p class="subtitle">// Handout 1.1 — Propositions, Connectives, Truth Tables &nbsp;|&nbsp; Handout 02 — Set Theory & Operations</p>
+  </header>
+
+  <div class="prog-wrap"><div class="prog-fill" id="progressBar"></div></div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showSection('props')">§1 Propositions</button>
+    <button class="tab" onclick="showSection('connectives')">§2 Connectives</button>
+    <button class="tab" onclick="showSection('tables')">§3 Truth Tables</button>
+    <button class="tab" onclick="showSection('tauto')">§4 Tautology</button>
+    <button class="tab" onclick="showSection('sets')">§5 Set Theory</button>
+    <button class="tab" onclick="showSection('setops')">§6 Set Operations</button>
+    <button class="tab" onclick="showSection('cheat')">§7 Cheat Sheet</button>
+    <button class="tab" onclick="showSection('quiz')">§8 Quiz</button>
+  </div>
+
+  <!-- §1 PROPOSITIONS -->
+  <div class="section active" id="props">
+    <div class="sec-title">Propositions <span class="label label-red">Handout 1.1</span></div>
+    <div class="callout"><strong>Proposition</strong> = a declarative sentence that is either TRUE or FALSE (NOT both). Represented by capital letters (P, Q, A, B…). T or 1 = True. F or 0 = False.</div>
+    <div class="laws-grid">
+      <div class="law-card">
+        <div class="law-num">1</div>
+        <div class="law-formula">P = P</div>
+        <h3>Law of Identity</h3>
+        <p>Things must be identical with themselves. Anything we discover to be water must possess the same properties as water.</p>
+      </div>
+      <div class="law-card">
+        <div class="law-num">2</div>
+        <div class="law-formula">T or F only</div>
+        <h3>Law of Excluded Middle</h3>
+        <p>Every proposition must be either TRUE or FALSE — not both and not neither. No middle ground exists.</p>
+      </div>
+      <div class="law-card">
+        <div class="law-num">3</div>
+        <div class="law-formula">not (P and ~P)</div>
+        <h3>Law of Non-Contradiction</h3>
+        <p>Correct propositions cannot affirm and deny the same thing. The answer can only be YES or NO — not both.</p>
+      </div>
+    </div>
+
+    <div class="sec-title" style="font-size:1.1rem;margin-top:1.5rem">Is it a Statement? Is it a Proposition?</div>
+    <div class="callout"><strong>Statement</strong> = a declarative sentence. <strong>NOT a statement</strong> = commands, requests (e.g., "Please keep phones silent"). A statement is a proposition only if its truth value is DEFINITE (not dependent on a variable like x).</div>
+    <div class="tt-wrap">
+      <table class="truth-table">
+        <thead><tr><th>Example</th><th>Statement?</th><th>Proposition?</th><th>Truth Value</th></tr></thead>
+        <tbody>
+          <tr><td>A: Chickens can fly.</td><td class="t-val">Y</td><td class="t-val">Y</td><td class="f-val">F</td></tr>
+          <tr><td>B: 2022 &lt; 100</td><td class="t-val">Y</td><td class="t-val">Y</td><td class="f-val">F</td></tr>
+          <tr><td>C: x &gt; 10</td><td class="t-val">Y</td><td class="f-val">N</td><td>— (depends on x)</td></tr>
+          <tr><td>D: Today is Jan 1 and 1 &lt; 0</td><td class="t-val">Y</td><td class="t-val">Y</td><td class="f-val">F</td></tr>
+          <tr><td>E: Please keep phones silent.</td><td class="f-val">N</td><td>—</td><td>— (it's a request)</td></tr>
+          <tr><td>G: x &lt; y if and only if y &gt; x.</td><td class="t-val">Y</td><td class="t-val">Y</td><td class="t-val">T</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- §2 CONNECTIVES -->
+  <div class="section" id="connectives">
+    <div class="sec-title">Logical Connectives <span class="label label-blue">6 Types</span></div>
+    <div class="callout">A <strong>compound proposition</strong> is built by combining propositions using logical connectives. Know the symbol, keyword, and WHEN it is TRUE.</div>
+
+    <div class="conn-block neg">
+      <div class="conn-left">
+        <h3><div class="conn-sym">~</div> 1. Negation</h3>
+        <div class="conn-key">Keyword: NOT &nbsp;|&nbsp; Symbol: ~ or ¬</div>
+        <div class="conn-desc">States the OPPOSITE of the proposition. Simply flips T to F and F to T.</div>
+        <div class="conn-rule">P: "It is raining." &rarr; ~P: "It is <strong>not</strong> raining."</div>
+      </div>
+      <div><table class="mini-tt"><thead><tr><th>P</th><th>~P</th></tr></thead><tbody><tr><td class="t-val">T</td><td class="f-val">F</td></tr><tr><td class="f-val">F</td><td class="t-val">T</td></tr></tbody></table></div>
+    </div>
+
+    <div class="conn-block conj">
+      <div class="conn-left">
+        <h3><div class="conn-sym">^</div> 2. Conjunction</h3>
+        <div class="conn-key">Keyword: AND &nbsp;|&nbsp; Symbol: ^ (∧)</div>
+        <div class="conn-desc">TRUE only when <strong>BOTH</strong> propositions are true. One false = whole conjunction is false.</div>
+        <div class="conn-rule">A: "Today is Jan 1." &nbsp; B: "It is raining."<br>A ^ B: "Today is Jan 1 <strong>and</strong> it is raining."</div>
+      </div>
+      <div><table class="mini-tt"><thead><tr><th>A</th><th>B</th><th>A ^ B</th></tr></thead><tbody><tr><td class="t-val">T</td><td class="t-val">T</td><td class="t-val">T</td></tr><tr><td class="t-val">T</td><td class="f-val">F</td><td class="f-val">F</td></tr><tr><td class="f-val">F</td><td class="t-val">T</td><td class="f-val">F</td></tr><tr><td class="f-val">F</td><td class="f-val">F</td><td class="f-val">F</td></tr></tbody></table></div>
+    </div>
+
+    <div class="conn-block disj">
+      <div class="conn-left">
+        <h3><div class="conn-sym">v</div> 3. Disjunction</h3>
+        <div class="conn-key">Keyword: OR &nbsp;|&nbsp; Symbol: v (∨)</div>
+        <div class="conn-desc">TRUE when <strong>AT LEAST ONE</strong> proposition is true. Only false when BOTH are false.</div>
+        <div class="conn-rule">A: "Person is below 18." &nbsp; B: "Person is a senior citizen."<br>A v B: "Below 18 <strong>or</strong> senior citizen."</div>
+      </div>
+      <div><table class="mini-tt"><thead><tr><th>A</th><th>B</th><th>A v B</th></tr></thead><tbody><tr><td class="t-val">T</td><td class="t-val">T</td><td class="t-val">T</td></tr><tr><td class="t-val">T</td><td class="f-val">F</td><td class="t-val">T</td></tr><tr><td class="f-val">F</td><td class="t-val">T</td><td class="t-val">T</td></tr><tr><td class="f-val">F</td><td class="f-val">F</td><td class="f-val">F</td></tr></tbody></table></div>
+    </div>
+
+    <div class="conn-block impl">
+      <div class="conn-left">
+        <h3><div class="conn-sym">&rarr;</div> 4. Implication</h3>
+        <div class="conn-key">Keyword: IF...THEN &nbsp;|&nbsp; Symbol: &rarr;</div>
+        <div class="conn-desc"><strong>FALSE only when antecedent is TRUE and consequent is FALSE (T&rarr;F).</strong> All other cases are TRUE.</div>
+        <div class="conn-rule">A: "Sky is overcast." &rarr; B: "Sun cannot be seen."<br>A &rarr; B: "<strong>If</strong> sky is overcast, <strong>then</strong> sun cannot be seen."</div>
+      </div>
+      <div><table class="mini-tt"><thead><tr><th>A</th><th>B</th><th>A &rarr; B</th></tr></thead><tbody><tr><td class="t-val">T</td><td class="t-val">T</td><td class="t-val">T</td></tr><tr><td class="t-val">T</td><td class="f-val">F</td><td class="f-val">F</td></tr><tr><td class="f-val">F</td><td class="t-val">T</td><td class="t-val">T</td></tr><tr><td class="f-val">F</td><td class="f-val">F</td><td class="t-val">T</td></tr></tbody></table></div>
+    </div>
+
+    <div class="callout" style="border-left-color:var(--gold)"><strong>4 Forms of Implication (from A &rarr; B) — Know all four!</strong></div>
+    <div class="impl-variants">
+      <div class="impl-card"><h4>Original</h4><div class="formula">A &rarr; B</div><p>If A then B. Antecedent is A, consequence is B.</p></div>
+      <div class="impl-card"><h4>Converse</h4><div class="formula">B &rarr; A</div><p>SWAP the two — 2nd statement becomes antecedent.</p></div>
+      <div class="impl-card"><h4>Contrapositive</h4><div class="formula">~B &rarr; ~A</div><p>NEGATE AND SWAP both propositions.</p></div>
+      <div class="impl-card"><h4>Inverse</h4><div class="formula">~A &rarr; ~B</div><p>NEGATE both propositions only (don't swap).</p></div>
+    </div>
+
+    <div class="conn-block bicond">
+      <div class="conn-left">
+        <h3><div class="conn-sym" style="font-size:0.7rem">&#8596;</div> 5. Biconditional</h3>
+        <div class="conn-key">Keyword: IF AND ONLY IF &nbsp;|&nbsp; Symbol: &harr;</div>
+        <div class="conn-desc">TRUE when both have the <strong>SAME truth value</strong> (both T or both F). Conditional combined with its converse.</div>
+        <div class="conn-rule">A &harr; B: "The sky is overcast <strong>if and only if</strong> the sun cannot be seen."</div>
+      </div>
+      <div><table class="mini-tt"><thead><tr><th>A</th><th>B</th><th>A &harr; B</th></tr></thead><tbody><tr><td class="t-val">T</td><td class="t-val">T</td><td class="t-val">T</td></tr><tr><td class="t-val">T</td><td class="f-val">F</td><td class="f-val">F</td></tr><tr><td class="f-val">F</td><td class="t-val">T</td><td class="f-val">F</td></tr><tr><td class="f-val">F</td><td class="f-val">F</td><td class="t-val">T</td></tr></tbody></table></div>
+    </div>
+
+    <div class="conn-block xor">
+      <div class="conn-left">
+        <h3><div class="conn-sym">&#8853;</div> 6. XOR</h3>
+        <div class="conn-key">Keyword: EXCLUSIVE OR &nbsp;|&nbsp; Symbol: &#8853;</div>
+        <div class="conn-desc">TRUE when the two are <strong>DIFFERENT</strong>. Does NOT allow both to be true. Used in bitwise ops, cryptography, logical circuits.</div>
+        <div class="conn-rule">1&#8853;1=0 &nbsp; 0&#8853;0=0 &nbsp; 1&#8853;0=1 &nbsp; 0&#8853;1=1</div>
+      </div>
+      <div><table class="mini-tt"><thead><tr><th>A</th><th>B</th><th>A &#8853; B</th></tr></thead><tbody><tr><td class="t-val">T</td><td class="t-val">T</td><td class="f-val">F</td></tr><tr><td class="t-val">T</td><td class="f-val">F</td><td class="t-val">T</td></tr><tr><td class="f-val">F</td><td class="t-val">T</td><td class="t-val">T</td></tr><tr><td class="f-val">F</td><td class="f-val">F</td><td class="f-val">F</td></tr></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- §3 TRUTH TABLES -->
+  <div class="section" id="tables">
+    <div class="sec-title">Truth Tables & Precedence <span class="label label-green">Operator Order</span></div>
+    <div class="callout"><strong>Precedence</strong> — Like PEMDAS in arithmetic, logical operators have a fixed priority order. Higher level = solved FIRST.</div>
+    <table class="prec-table">
+      <thead><tr><th>Level (Priority)</th><th>Operator</th><th>Keyword</th><th>Symbol</th></tr></thead>
+      <tbody>
+        <tr><td class="lvl">1 — First</td><td>Negation</td><td>NOT</td><td>~</td></tr>
+        <tr><td class="lvl">2</td><td>Conjunction</td><td>AND</td><td>^</td></tr>
+        <tr><td class="lvl">3</td><td>Disjunction</td><td>OR</td><td>v</td></tr>
+        <tr><td class="lvl">4</td><td>Implication</td><td>IF...THEN</td><td>&rarr;</td></tr>
+        <tr><td class="lvl">5 — Last</td><td>Biconditional</td><td>IF AND ONLY IF</td><td>&harr;</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-title" style="font-size:1.1rem">Full Reference Truth Table</div>
+    <div class="tt-wrap">
+      <table class="truth-table">
+        <thead><tr><th>P</th><th>~P</th><th>A</th><th>B</th><th>A ^ B</th><th>A v B</th><th>A &#8853; B</th><th>A &rarr; B</th><th>A &harr; B</th></tr></thead>
+        <tbody>
+          <tr><td class="t-val">T</td><td class="f-val">F</td><td class="t-val">T</td><td class="t-val">T</td><td class="t-val">T</td><td class="t-val">T</td><td class="f-val">F</td><td class="t-val">T</td><td class="t-val">T</td></tr>
+          <tr><td class="f-val">F</td><td class="t-val">T</td><td class="t-val">T</td><td class="f-val">F</td><td class="f-val">F</td><td class="t-val">T</td><td class="t-val">T</td><td class="f-val">F</td><td class="f-val">F</td></tr>
+          <tr><td></td><td></td><td class="f-val">F</td><td class="t-val">T</td><td class="f-val">F</td><td class="t-val">T</td><td class="t-val">T</td><td class="t-val">T</td><td class="f-val">F</td></tr>
+          <tr><td></td><td></td><td class="f-val">F</td><td class="f-val">F</td><td class="f-val">F</td><td class="f-val">F</td><td class="f-val">F</td><td class="t-val">T</td><td class="t-val">T</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec-title" style="font-size:1.1rem">Worked: ~A ^ B (negation before conjunction)</div>
+    <div class="tt-wrap">
+      <table class="truth-table">
+        <thead><tr><th>A</th><th>Step 1: ~A</th><th>B</th><th>Step 2: ~A ^ B</th></tr></thead>
+        <tbody>
+          <tr><td class="t-val">T</td><td class="f-val">F</td><td class="t-val">T</td><td class="f-val">F</td></tr>
+          <tr><td class="t-val">T</td><td class="f-val">F</td><td class="f-val">F</td><td class="f-val">F</td></tr>
+          <tr><td class="f-val">F</td><td class="t-val">T</td><td class="t-val">T</td><td class="t-val">T</td></tr>
+          <tr><td class="f-val">F</td><td class="t-val">T</td><td class="f-val">F</td><td class="f-val">F</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec-title" style="font-size:1.1rem">Worked: A v B ^ C (conjunction before disjunction)</div>
+    <div class="tt-wrap">
+      <table class="truth-table">
+        <thead><tr><th>A</th><th>B</th><th>C</th><th>Step 1: B^C</th><th>Step 2: A v (B^C)</th></tr></thead>
+        <tbody>
+          <tr><td class="t-val">T</td><td class="t-val">T</td><td class="t-val">T</td><td class="t-val">T</td><td class="t-val">T</td></tr>
+          <tr><td class="t-val">T</td><td class="f-val">F</td><td class="t-val">T</td><td class="f-val">F</td><td class="t-val">T</td></tr>
+          <tr><td class="f-val">F</td><td class="t-val">T</td><td class="f-val">F</td><td class="f-val">F</td><td class="f-val">F</td></tr>
+          <tr><td class="f-val">F</td><td class="f-val">F</td><td class="f-val">F</td><td class="f-val">F</td><td class="f-val">F</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout" style="border-left-color:var(--purple)"><strong>Logical Equivalence (&#8801;):</strong> Two compound propositions are logically equivalent if they have EXACTLY THE SAME truth value in every case. Key: A &#8801; ~~A | (A &rarr; B) &#8801; (~A v B) | ~(A v B) &#8801; (~A ^ ~B) | ~(A ^ B) &#8801; (~A v ~B)</div>
+  </div>
+
+  <!-- §4 TAUTOLOGY -->
+  <div class="section" id="tauto">
+    <div class="sec-title">Tautology, Contradiction & Contingency <span class="label label-purple">Classification</span></div>
+    <div class="tauto-grid">
+      <div class="tauto-card tautology">
+        <h3>Tautology</h3>
+        <p>Always <strong>TRUE</strong> regardless of truth values. All rows in the final column = T.</p>
+        <div class="ex">A v ~A</div>
+        <br>
+        <table class="mini-tt">
+          <thead><tr><th>A</th><th>~A</th><th>A v ~A</th></tr></thead>
+          <tbody><tr><td class="t-val">T</td><td class="f-val">F</td><td class="t-val">T</td></tr><tr><td class="f-val">F</td><td class="t-val">T</td><td class="t-val">T</td></tr></tbody>
+        </table>
+      </div>
+      <div class="tauto-card contradiction">
+        <h3>Contradiction</h3>
+        <p>Always <strong>FALSE</strong> regardless of truth values. All rows = F. Opposite of tautology.</p>
+        <div class="ex">A ^ ~A</div>
+        <br>
+        <table class="mini-tt">
+          <thead><tr><th>A</th><th>~A</th><th>A ^ ~A</th></tr></thead>
+          <tbody><tr><td class="t-val">T</td><td class="f-val">F</td><td class="f-val">F</td></tr><tr><td class="f-val">F</td><td class="t-val">T</td><td class="f-val">F</td></tr></tbody>
+        </table>
+      </div>
+      <div class="tauto-card contingency">
+        <h3>Contingency</h3>
+        <p><strong>Neither</strong> a tautology nor a contradiction. Mixed T and F in the truth table column.</p>
+        <div class="ex">A &rarr; ~A</div>
+        <br>
+        <table class="mini-tt">
+          <thead><tr><th>A</th><th>~A</th><th>A &rarr; ~A</th></tr></thead>
+          <tbody><tr><td class="t-val">T</td><td class="f-val">F</td><td class="f-val">F</td></tr><tr><td class="f-val">F</td><td class="t-val">T</td><td class="t-val">T</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout"><strong>De Morgan's Laws (Very Important for Exams!):</strong><br>
+    Law 1: ~(A v B) &#8801; (~A ^ ~B)<br>
+    Law 2: ~(A ^ B) &#8801; (~A v ~B)<br>
+    Also: (A &rarr; B) &#8801; (~A v B)</div>
+  </div>
+
+  <!-- §5 SET THEORY -->
+  <div class="section" id="sets">
+    <div class="sec-title">Set Theory <span class="label label-blue">Handout 02</span></div>
+    <div class="callout">A <strong>set</strong> is a well-defined, unordered collection of objects called <strong>elements/members</strong>. Denoted by CAPITAL LETTERS. Must be well-defined — clear criteria for membership.</div>
+    <div class="cards">
+      <div class="card"><div class="card-cat">Notation 1</div><div class="card-head">Roster Method</div><div class="card-body">List all elements in curly braces.<br>S = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}</div></div>
+      <div class="card"><div class="card-cat">Notation 2</div><div class="card-head">Set Builder Method</div><div class="card-body">Describe elements using a rule.<br>S = {whole numbers less than 10}</div></div>
+      <div class="card"><div class="card-cat">Special Set</div><div class="card-head">Universal Set (U)</div><div class="card-body">Contains ALL elements relevant to a given discussion. All other sets are subsets of U.</div></div>
+      <div class="card"><div class="card-cat">Element Notation</div><div class="card-head">&#8712; and &#8713;</div><div class="card-body"><strong>x &#8712; S</strong> = x IS an element of S<br><strong>x &#8713; S</strong> = x is NOT an element of S<br>E.g., 2 &#8712; E (even), 3 &#8713; E</div></div>
+      <div class="card"><div class="card-cat">Type 1</div><div class="card-head">Finite Set</div><div class="card-body">Number of elements is COUNTABLE.<br>A = {letters of alphabet} → 26 elements</div></div>
+      <div class="card"><div class="card-cat">Type 2</div><div class="card-head">Infinite Set</div><div class="card-body">NOT COUNTABLE. Uses "…" to show it continues.<br>X = {2, 4, 6, 8, …}</div></div>
+    </div>
+
+    <div class="callout"><strong>Set Equality:</strong> Two sets are EQUAL if they contain EXACTLY THE SAME elements. Order and repetition don't matter! {1,2} = {2,1} = {1,1,2,2} ← all EQUAL.</div>
+
+    <div class="sec-title" style="font-size:1.1rem;margin-top:1rem">Subsets & Proper Subsets</div>
+    <div class="cards">
+      <div class="card"><div class="card-cat">Subset</div><div class="card-head">A &#8838; B</div><div class="card-body">Every element of A is also in B. A can EQUAL B. ∀x [x ∈ A → x ∈ B]</div></div>
+      <div class="card"><div class="card-cat">Proper Subset</div><div class="card-head">A &#8834; B</div><div class="card-body">A is a subset of B but A ≠ B. A has strictly fewer elements.</div></div>
+      <div class="card"><div class="card-cat">Formulas</div><div class="card-head">Counting Subsets</div><div class="card-body">
+        Set with n elements:<br>
+        <span class="formula-highlight">Subsets = 2ⁿ</span><br>
+        <span class="formula-highlight">Proper = 2ⁿ − 1</span><br>
+        {a,b} → 4 subsets, 3 proper
+      </div></div>
+    </div>
+  </div>
+
+  <!-- §6 SET OPERATIONS -->
+  <div class="section" id="setops">
+    <div class="sec-title">Set Operations <span class="label label-gold">Algebra of Sets</span></div>
+    <div class="set-ops-grid">
+      <div class="set-op-card">
+        <h3><span class="op-sym">S'</span> Complement</h3>
+        <p>All elements in U that are <strong>NOT in S</strong>. Everything outside the circle in a Venn diagram.</p>
+        <div class="eg">U = {alphabet}, V = {vowels}<br>V' = {consonants}</div>
+      </div>
+      <div class="set-op-card">
+        <h3><span class="op-sym">&#8745;</span> Intersection</h3>
+        <p>Elements belonging to <strong>BOTH A and B</strong>. The overlapping region. Written as A &#8745; B.</p>
+        <div class="eg">A={girls}, B={adults} &rarr; A&#8745;B={adult girls}<br>C={0..100}, D={50,100,150…} &rarr; C&#8745;D={50,100}</div>
+      </div>
+      <div class="set-op-card">
+        <h3><span class="op-sym">&#8746;</span> Union</h3>
+        <p>Elements belonging to <strong>A OR B (or both)</strong>. Entire covered area of both circles. Written as A &#8746; B.</p>
+        <div class="eg">A={1,2,3,4,5}, B={6,7,8,9,10}<br>A&#8746;B = {1,2,3,4,5,6,7,8,9,10}</div>
+      </div>
+      <div class="set-op-card">
+        <h3><span class="op-sym">−</span> Difference</h3>
+        <p>A − B = elements in A that are <strong>NOT in B</strong>. <strong>Order matters!</strong> A−B ≠ B−A.</p>
+        <div class="eg">A={1..10}, B={2,4,6,8,10}<br>A−B = {1,3,5,7,9}<br>B−A = {} (empty/null set)</div>
+      </div>
+      <div class="set-op-card">
+        <h3><span class="op-sym">&#8853;</span> Symmetric Difference</h3>
+        <p>In A or B but <strong>NOT in their intersection</strong>. Complement of A &#8745; B. No shared elements.</p>
+        <div class="eg">A={3,6,9}, B={2,4,6,8,10}<br>A&#8853;B = {2,3,4,8,9,10}<br>{6} excluded — it's in both!</div>
+      </div>
+    </div>
+
+    <div class="sec-title" style="font-size:1.1rem">Venn Diagram Quick Reference</div>
+    <div class="venn-grid">
+      <div class="venn-card">
+        <h4>Complement (A')</h4>
+        <svg viewBox="0 0 160 110" width="100%" style="max-height:90px">
+          <rect width="160" height="110" fill="#ede8df" stroke="#1a1510" stroke-width="1.5"/>
+          <rect width="160" height="110" fill="#c0392b" opacity="0.2"/>
+          <circle cx="80" cy="55" r="35" fill="#f5f0e8" stroke="#1a1510" stroke-width="1.5"/>
+          <text x="80" y="59" text-anchor="middle" font-size="10" font-family="DM Mono" fill="#1a1510">A</text>
+        </svg>
+        <p>Everything OUTSIDE A</p>
+      </div>
+      <div class="venn-card">
+        <h4>Intersection (A &#8745; B)</h4>
+        <svg viewBox="0 0 160 110" width="100%" style="max-height:90px">
+          <rect width="160" height="110" fill="#ede8df" stroke="#1a1510" stroke-width="1.5"/>
+          <circle cx="65" cy="55" r="34" fill="#f5f0e8" stroke="#1a1510" stroke-width="1.5"/>
+          <circle cx="95" cy="55" r="34" fill="#f5f0e8" stroke="#1a1510" stroke-width="1.5"/>
+          <clipPath id="ci1"><circle cx="65" cy="55" r="34"/></clipPath>
+          <circle cx="95" cy="55" r="34" fill="#c0392b" opacity="0.35" clip-path="url(#ci1)"/>
+          <text x="50" y="59" text-anchor="middle" font-size="10" font-family="DM Mono" fill="#1a1510">A</text>
+          <text x="110" y="59" text-anchor="middle" font-size="10" font-family="DM Mono" fill="#1a1510">B</text>
+        </svg>
+        <p>Overlap region only</p>
+      </div>
+      <div class="venn-card">
+        <h4>Union (A &#8746; B)</h4>
+        <svg viewBox="0 0 160 110" width="100%" style="max-height:90px">
+          <rect width="160" height="110" fill="#ede8df" stroke="#1a1510" stroke-width="1.5"/>
+          <circle cx="65" cy="55" r="34" fill="#c0392b" opacity="0.25" stroke="#1a1510" stroke-width="1.5"/>
+          <circle cx="95" cy="55" r="34" fill="#c0392b" opacity="0.25" stroke="#1a1510" stroke-width="1.5"/>
+          <text x="50" y="59" text-anchor="middle" font-size="10" font-family="DM Mono" fill="#1a1510">A</text>
+          <text x="110" y="59" text-anchor="middle" font-size="10" font-family="DM Mono" fill="#1a1510">B</text>
+        </svg>
+        <p>Both circles entire area</p>
+      </div>
+      <div class="venn-card">
+        <h4>Difference (A − B)</h4>
+        <svg viewBox="0 0 160 110" width="100%" style="max-height:90px">
+          <rect width="160" height="110" fill="#ede8df" stroke="#1a1510" stroke-width="1.5"/>
+          <circle cx="65" cy="55" r="34" fill="#c0392b" opacity="0.25" stroke="#1a1510" stroke-width="1.5"/>
+          <circle cx="95" cy="55" r="34" fill="#ede8df" stroke="#1a1510" stroke-width="1.5"/>
+          <clipPath id="cd1"><circle cx="65" cy="55" r="34"/></clipPath>
+          <circle cx="95" cy="55" r="34" fill="#ede8df" clip-path="url(#cd1)"/>
+          <text x="50" y="59" text-anchor="middle" font-size="10" font-family="DM Mono" fill="#1a1510">A</text>
+          <text x="110" y="59" text-anchor="middle" font-size="10" font-family="DM Mono" fill="#1a1510">B</text>
+        </svg>
+        <p>A only, no overlap</p>
+      </div>
+      <div class="venn-card">
+        <h4>Symmetric Diff.</h4>
+        <svg viewBox="0 0 160 110" width="100%" style="max-height:90px">
+          <rect width="160" height="110" fill="#ede8df" stroke="#1a1510" stroke-width="1.5"/>
+          <circle cx="65" cy="55" r="34" fill="#c0392b" opacity="0.25" stroke="#1a1510" stroke-width="1.5"/>
+          <circle cx="95" cy="55" r="34" fill="#c0392b" opacity="0.25" stroke="#1a1510" stroke-width="1.5"/>
+          <clipPath id="cs1"><circle cx="65" cy="55" r="34"/></clipPath>
+          <circle cx="95" cy="55" r="34" fill="#ede8df" clip-path="url(#cs1)"/>
+          <text x="50" y="59" text-anchor="middle" font-size="10" font-family="DM Mono" fill="#1a1510">A</text>
+          <text x="110" y="59" text-anchor="middle" font-size="10" font-family="DM Mono" fill="#1a1510">B</text>
+        </svg>
+        <p>Both circles, no overlap</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- §7 CHEAT SHEET -->
+  <div class="section" id="cheat">
+    <div class="sec-title">Cheat Sheet <span class="label label-red">Everything at a Glance</span></div>
+    <div class="cheat-sec"><h3>Propositions & Laws of Thought</h3><ul>
+      <li>Proposition <span>= declarative sentence, definitively T or F (not both)</span></li>
+      <li>Law of Identity <span>— P = P (things identical with themselves)</span></li>
+      <li>Law of Excluded Middle <span>— every proposition is T or F, nothing in between</span></li>
+      <li>Law of Non-Contradiction <span>— cannot be simultaneously T and F</span></li>
+      <li>x > 10 is NOT a proposition <span>— truth depends on variable x</span></li>
+      <li>"Please be quiet" is NOT a statement <span>— it's a request</span></li>
+    </ul></div>
+    <div class="cheat-sec"><h3>6 Connectives — Symbol | Key Word | When TRUE</h3><ul>
+      <li>~ Negation <span>— NOT; flips T to F and F to T</span></li>
+      <li>^ Conjunction <span>— AND; TRUE only when BOTH are T</span></li>
+      <li>v Disjunction <span>— OR; TRUE when at least one is T (F v F = F only)</span></li>
+      <li>&rarr; Implication <span>— IF-THEN; FALSE only when T&rarr;F (true premise, false conclusion)</span></li>
+      <li>&harr; Biconditional <span>— IFF; TRUE when both SAME value (T&harr;T or F&harr;F)</span></li>
+      <li>&#8853; XOR <span>— EXCLUSIVE OR; TRUE when DIFFERENT (one T, one F)</span></li>
+    </ul></div>
+    <div class="cheat-sec"><h3>4 Forms of Implication (A &rarr; B)</h3><ul>
+      <li>Original: A &rarr; B <span>— If A then B</span></li>
+      <li>Converse: B &rarr; A <span>— swap the order</span></li>
+      <li>Contrapositive: ~B &rarr; ~A <span>— negate AND swap</span></li>
+      <li>Inverse: ~A &rarr; ~B <span>— negate both, keep order</span></li>
+    </ul></div>
+    <div class="cheat-sec"><h3>Precedence (Highest First) — "N-C-D-I-B"</h3><ul>
+      <li>1st: ~ Negation (NOT)</li>
+      <li>2nd: ^ Conjunction (AND)</li>
+      <li>3rd: v Disjunction (OR)</li>
+      <li>4th: &rarr; Implication (IF-THEN)</li>
+      <li>5th: &harr; Biconditional (IF AND ONLY IF)</li>
+    </ul></div>
+    <div class="cheat-sec"><h3>Tautology / Contradiction / Contingency</h3><ul>
+      <li>Tautology <span>— ALWAYS TRUE; all F column = T (e.g., A v ~A)</span></li>
+      <li>Contradiction <span>— ALWAYS FALSE; all rows = F (e.g., A ^ ~A)</span></li>
+      <li>Contingency <span>— MIX of T and F (e.g., A &rarr; ~A)</span></li>
+      <li>~(A v B) &#8801; (~A ^ ~B) <span>— De Morgan's Law 1</span></li>
+      <li>~(A ^ B) &#8801; (~A v ~B) <span>— De Morgan's Law 2</span></li>
+    </ul></div>
+    <div class="cheat-sec"><h3>Set Theory Definitions</h3><ul>
+      <li>Set <span>= well-defined, unordered collection of elements</span></li>
+      <li>Finite <span>= countable | Infinite = uncountable (uses "…")</span></li>
+      <li>Set Equality <span>= same elements; order & repetition don't matter</span></li>
+      <li>x &#8712; S <span>= x is an element of S | x &#8713; S = NOT an element</span></li>
+      <li>Subset A &#8838; B <span>= all of A is in B; A can equal B</span></li>
+      <li>Proper Subset A &#8834; B <span>= A is subset of B AND A &#8800; B</span></li>
+      <li>Subsets = 2ⁿ &nbsp; | &nbsp; Proper Subsets = 2ⁿ − 1</li>
+    </ul></div>
+    <div class="cheat-sec"><h3>Set Operations</h3><ul>
+      <li>S' (Complement) <span>= elements in U but NOT in S</span></li>
+      <li>A &#8745; B (Intersection) <span>= elements in BOTH A and B</span></li>
+      <li>A &#8746; B (Union) <span>= elements in A OR B or both</span></li>
+      <li>A − B (Difference) <span>= elements in A but NOT in B (order matters!)</span></li>
+      <li>A &#8853; B (Symmetric Diff.) <span>= in A or B but NOT in their intersection</span></li>
+    </ul></div>
+  </div>
+
+  <!-- §8 QUIZ -->
+  <div class="section" id="quiz">
+    <div class="sec-title">Practice Quiz <span class="label label-red">18 Questions</span></div>
+    <div class="quiz-wrap">
+      <div class="quiz-meta">
+        <span id="qProgressText">Question 1 of 18</span>
+        <span class="score-box">Score: <span id="scoreDisp">0</span> / 18</span>
+      </div>
+      <div id="quizArea"></div>
+      <div class="result-box" id="resultBox">
+        <div class="result-sub">Final Score</div>
+        <div class="result-big" id="finalScore">0/18</div>
+        <div class="result-msg" id="resultMsg"></div>
+        <button class="btn" onclick="restartQuiz()">Try Again &rarr;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  { q: "Which of the following is NOT a proposition?", opts: ["Chickens can fly.", "2022 < 100", "x > 10", "Today is January 1 and 1 < 0."], ans: 2, expl: "'x > 10' is NOT a proposition because its truth value depends on x. If x=15, it's true; if x=5, it's false. Propositions must have a definite, fixed truth value." },
+  { q: "Which Law of Thought states that every proposition must be either true or false — not both and not neither?", opts: ["Law of Identity", "Law of Excluded Middle", "Law of Non-Contradiction", "Law of Duality"], ans: 1, expl: "Law of Excluded Middle: every proposition is T or F only. Law of Identity: P = P. Law of Non-Contradiction: propositions can't be both T and F." },
+  { q: "For a Conjunction (A ^ B), when is it TRUE?", opts: ["When at least one is true", "Only when BOTH A and B are true", "When both are false", "When they have different values"], ans: 1, expl: "Conjunction (AND) is TRUE only when BOTH are true. T^T=T. If even one is false (T^F, F^T, F^F), the result is false." },
+  { q: "When is the implication A → B FALSE?", opts: ["When A is false and B is true", "When A is true and B is true", "When A is true and B is false", "When both are false"], ans: 2, expl: "Implication A → B is FALSE ONLY when A (antecedent) is TRUE and B (consequent) is FALSE. All other combinations (TT, FT, FF) are true. Remember: T→F = F is the ONLY false case." },
+  { q: "Given A → B, what is the CONTRAPOSITIVE?", opts: ["B → A", "~A → ~B", "~B → ~A", "A → ~B"], ans: 2, expl: "Contrapositive = NEGATE AND SWAP. From A→B: contrapositive is ~B→~A. Converse = B→A (swap only). Inverse = ~A→~B (negate only, don't swap)." },
+  { q: "The Biconditional (A ↔ B) is TRUE when:", opts: ["Only when A is True", "Only when both are True", "When both have the SAME truth value (both T or both F)", "When they have different truth values"], ans: 2, expl: "Biconditional (IF AND ONLY IF) is TRUE when both are SAME: T↔T=T and F↔F=T. FALSE when different: T↔F=F and F↔T=F." },
+  { q: "XOR (⊕) differs from regular OR because:", opts: ["XOR is false when both are false", "XOR is false when both are true", "XOR is always true", "XOR requires 3 propositions"], ans: 1, expl: "Regular OR: T v T = T. XOR: T ⊕ T = F. XOR is true only when values are DIFFERENT. It does NOT allow both to be true simultaneously." },
+  { q: "In what order should logical operators be evaluated? (First to last)", opts: ["AND, OR, NOT, →, ↔", "NOT, AND, OR, →, ↔", "OR, AND, NOT, ↔, →", "↔, →, OR, AND, NOT"], ans: 1, expl: "Precedence: (1) ~ Negation | (2) ^ Conjunction | (3) v Disjunction | (4) → Implication | (5) ↔ Biconditional. Mnemonic: N-C-D-I-B." },
+  { q: "In the expression ~A ^ B, what is solved FIRST?", opts: ["A ^ B", "~A (negate A first)", "~B", "The entire expression together"], ans: 1, expl: "Negation (Level 1) has higher priority than Conjunction (Level 2). Solve ~A first, then use that result in ~A ^ B." },
+  { q: "A statement that is ALWAYS TRUE regardless of truth values of its parts is called:", opts: ["Contradiction", "Contingency", "Tautology", "Logical Equivalence"], ans: 2, expl: "Tautology = always TRUE (all T in final column). Example: A v ~A. Contradiction = always FALSE. Contingency = mix of T and F. Logical Equivalence = two statements matching in every row." },
+  { q: "Which is an example of a CONTRADICTION?", opts: ["A v ~A", "A ^ ~A", "A → ~A", "A ↔ A"], ans: 1, expl: "A ^ ~A is always FALSE (contradiction) — A and its negation can never both be true. A v ~A is a tautology (always T). A → ~A is a contingency (mixed results)." },
+  { q: "A set has 4 elements. How many SUBSETS does it have?", opts: ["8", "14", "15", "16"], ans: 3, expl: "Subsets = 2ⁿ = 2⁴ = 16. For PROPER subsets = 2⁴ − 1 = 15. Remember: subsets include the empty set ∅ and the set itself; proper subsets exclude the set itself." },
+  { q: "What is the difference between a subset (⊆) and a proper subset (⊂)?", opts: ["They are the same", "A proper subset cannot equal the original set; a regular subset can", "A regular subset cannot equal the original set", "Proper subsets are always larger"], ans: 1, expl: "A ⊆ B means A is a subset (A can equal B). A ⊂ B means A is a proper subset (A must NOT equal B — it has strictly fewer elements). Every proper subset is a subset, but not vice versa." },
+  { q: "If A = {1,2,3,4,5} and B = {4,5,6,7}, what is A ∩ B?", opts: ["{1,2,3,4,5,6,7}", "{4,5}", "{1,2,3}", "{6,7}"], ans: 1, expl: "Intersection (∩) = elements in BOTH sets. Common to A and B: {4, 5}. Union would give {1,2,3,4,5,6,7}. A−B would give {1,2,3}." },
+  { q: "If A = {1,2,3,4,5} and B = {4,5,6,7}, what is A − B?", opts: ["{4,5}", "{1,2,3,4,5,6,7}", "{1,2,3}", "{6,7}"], ans: 2, expl: "A − B = elements in A NOT in B. Remove {4,5} from A: result is {1,2,3}. Note: B − A = {6,7} — order matters in set difference!" },
+  { q: "If A = {a,e,i,o,u} and B = {e,o,n,s}, what is A ⊕ B (Symmetric Difference)?", opts: ["{a,i,u,n,s}", "{e,o}", "{a,e,i,o,u,n,s}", "{a,i,u}"], ans: 0, expl: "Symmetric Difference = elements in A or B but NOT in their intersection. A∩B = {e,o}. Remove those: from A keep {a,i,u}, from B keep {n,s}. Result = {a,i,u,n,s}." },
+  { q: "The Complement of set A (A') is:", opts: ["All elements of A", "Elements in both A and U", "All elements of U that are NOT in A", "The empty set"], ans: 2, expl: "Complement A' = all elements of Universal Set U that are NOT in A. It is the shaded region OUTSIDE the circle in a Venn diagram. If U={1..10} and A={2,4,6,8,10}, then A'={1,3,5,7,9}." },
+  { q: "De Morgan's Law states ~(A ^ B) is equivalent to:", opts: ["~A ^ ~B", "A v B", "~A v ~B", "~(A v B)"], ans: 2, expl: "De Morgan's Second Law: ~(A ^ B) ≡ (~A v ~B). The negation of AND becomes OR of the negations. First Law: ~(A v B) ≡ (~A ^ ~B). These are logical equivalences (same truth values in every row)." }
+];
+
+let currentQ = 0, score = 0;
+
+function renderQ() {
+  if (currentQ >= questions.length) { showResult(); return; }
+  const q = questions[currentQ];
+  document.getElementById('progressBar').style.width = Math.round((currentQ/questions.length)*100) + '%';
+  document.getElementById('qProgressText').textContent = `Question ${currentQ+1} of ${questions.length}`;
+  const optsHTML = q.opts.map((o,i) => `<button class="opt" onclick="pick(${i})" id="o${i}">${o}</button>`).join('');
+  document.getElementById('quizArea').innerHTML = `
+    <div class="q-card">
+      <div class="q-num">Question ${currentQ+1} of ${questions.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="opts">${optsHTML}</div>
+      <div class="expl" id="expl">${q.expl}</div>
+    </div>
+    <button class="btn" id="nxt" style="display:none" onclick="nextQ()">Next Question &rarr;</button>
+  `;
+}
+
+function pick(sel) {
+  const q = questions[currentQ];
+  document.querySelectorAll('.opt').forEach(o => o.disabled = true);
+  document.getElementById('o'+sel).classList.add(sel===q.ans?'correct':'wrong');
+  if(sel!==q.ans) document.getElementById('o'+q.ans).classList.add('correct');
+  if(sel===q.ans) score++;
+  document.getElementById('scoreDisp').textContent = score;
+  document.getElementById('expl').classList.add('show');
+  document.getElementById('nxt').style.display = 'inline-block';
+}
+
+function nextQ() { currentQ++; renderQ(); }
+
+function showResult() {
+  document.getElementById('quizArea').style.display = 'none';
+  document.getElementById('progressBar').style.width = '100%';
+  document.getElementById('resultBox').classList.add('show');
+  document.getElementById('finalScore').textContent = `${score}/18`;
+  const pct = (score/18)*100;
+  document.getElementById('resultMsg').textContent =
+    pct >= 83 ? "Excellent. You have a strong grasp of propositional logic and set theory!" :
+    pct >= 60 ? "Good progress. Review the connective truth tables and set operations once more." :
+    "Keep studying. Focus on the full truth table reference and cheat sheet, then retry.";
+}
+
+function restartQuiz() {
+  currentQ=0; score=0;
+  document.getElementById('scoreDisp').textContent='0';
+  document.getElementById('quizArea').style.display='block';
+  document.getElementById('resultBox').classList.remove('show');
+  document.getElementById('progressBar').style.width='0%';
+  renderQ();
+}
+
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  if(id==='quiz' && currentQ===0) renderQ();
+}
+
+renderQ();
+</script>
+</body>
+</html>
